@@ -43,21 +43,37 @@ def validate_reply_labels(configured_labels):
 
 
 def _validate_reply_label(label: dict, labels: dict) -> None:
-    require_fields(
-        label, ("name", "maximum_words", "grace_words", "instruction"), "label"
-    )
+    required_fields = {"name", "maximum_words", "grace_words", "instruction"}
+    if isinstance(label, dict) and "alternative" in label:
+        required_fields.add("alternative")
+        require_fields(
+            label["alternative"], ("name", "instruction"), "label alternative"
+        )
+    require_fields(label, required_fields, "label")
     name = label["name"]
-    require_nonempty_text(name, "label name")
-    if _label_name_is_already_configured(name, labels):
-        raise ValueError("reply labels must have distinct nonempty names")
-    require_nonempty_text(label["instruction"], f"{name}.instruction")
+    configured_names = {
+        existing.casefold() for existing in label_names_by_written_name(labels)
+    }
+    for written_label in filter(None, (label, label.get("alternative"))):
+        written_name = written_label["name"]
+        require_nonempty_text(written_name, "label name")
+        if written_name.casefold() in configured_names:
+            raise ValueError("reply labels must have distinct nonempty names")
+        configured_names.add(written_name.casefold())
+        require_nonempty_text(
+            written_label["instruction"], f"{written_name}.instruction"
+        )
     for field in ("maximum_words", "grace_words"):
         require_nonnegative_integer(label[field], f"{name}.{field}")
     labels[name] = label
 
 
-def _label_name_is_already_configured(name: str, labels: dict) -> bool:
-    return name.casefold() in {existing.casefold() for existing in labels}
+def label_names_by_written_name(labels: dict) -> dict:
+    names = {name: name for name in labels}
+    for name, label in labels.items():
+        if "alternative" in label:
+            names[label["alternative"]["name"]] = name
+    return names
 
 
 def compile_reply_pattern(value, location):

@@ -3,6 +3,7 @@ import re
 
 from reply_configuration_validation import (
     compile_reply_pattern,
+    label_names_by_written_name,
     require_fields,
     require_nonempty_text,
     require_nonnegative_integer,
@@ -89,12 +90,13 @@ class ReplyFormatConfiguration:
         )
         self.syntax = document["syntax"]
         self.tree_branch_pattern = validate_reply_syntax(self.syntax)
+        self.label_names_by_written_name = label_names_by_written_name(self.labels)
         self.label_patterns = {
             name: re.compile(
                 rf"^\s*(?:\*{{1,2}}|_{{1,2}})?{re.escape(name)}(?:\*{{1,2}}|_{{1,2}})?\s*:",
                 re.IGNORECASE,
             )
-            for name in self.labels
+            for name in self.label_names_by_written_name
         }
         self.restrictions, self.restriction_patterns = self.validated_restrictions(
             document["restrictions"]

@@ -86,6 +86,9 @@ flowchart LR
 | 2   | **Done:**                        | What actually changed or was established.                            |
 | 3   | **Next:**                        | Remaining work, blockers, or confirmation that the work is finished. |
 
+**Doing:** replaces **Done:** while work is still running and the agent is waiting on something other than you, such as a
+CI run or a subagent. Seeing **Done:** means nothing is still running.
+
 Bold labels, consistent order, and independent word budgets keep the summary easy to find.
 
 **Sometimes the clearest paragraph is a diff.** For an exact change in `release.yaml`:

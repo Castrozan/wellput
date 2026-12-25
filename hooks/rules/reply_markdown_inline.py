@@ -65,24 +65,29 @@ def _match_has_inline_text(match, rendered_text):
 
 
 class ReplyLabelLine:
-    def __init__(self, name, line_index, source_lines, parser, label_pattern):
-        self.label = name
+    def __init__(
+        self, label, written_name, line_index, source_lines, parser, label_pattern
+    ):
+        self.label = label
         self.line_index = line_index
         self.preceded_by_blank_line = (
             line_index == 0 or not source_lines[line_index - 1].strip()
         )
         children = parser.parseInline(source_lines[line_index] + "\n")[0].children or []
-        self.is_emphasized = label_is_emphasized(children, name)
+        self.is_emphasized = label_is_emphasized(children, written_name)
         self.has_inline_content = label_has_inline_content(children, label_pattern)
 
 
 def extract_reply_labels(source_lines, eligible_lines, configuration, parser):
     labels = []
     for index in sorted(eligible_lines):
-        for name, pattern in configuration.label_patterns.items():
+        for written_name, pattern in configuration.label_patterns.items():
             if pattern.match(source_lines[index]):
+                label = configuration.label_names_by_written_name[written_name]
                 labels.append(
-                    ReplyLabelLine(name, index, source_lines, parser, pattern)
+                    ReplyLabelLine(
+                        label, written_name, index, source_lines, parser, pattern
+                    )
                 )
                 break
     return labels

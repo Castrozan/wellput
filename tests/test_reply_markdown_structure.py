@@ -102,6 +102,20 @@ def test_long_reply_rejects_duplicate_labels_within_the_word_budgets():
     assert template_violations_in_reply(reply + "\n\n**Done:** extra")
 
 
+def test_doing_takes_the_place_of_done_but_never_joins_it():
+    done_reply = (
+        "evidence " * 80 + "\n\n" + reply_with_label_content_word_counts(20, 20, 10)
+    )
+    doing_reply = done_reply.replace("**done:**", "**Doing:**")
+
+    assert doing_reply != done_reply
+    assert template_violations_in_reply(doing_reply) == []
+    assert template_violations_in_reply(
+        doing_reply.replace("**next:**", "**Done:** extra\n\n**next:**")
+    )
+    assert template_violations_in_reply(doing_reply.replace("**Doing:**", "Doing:"))
+
+
 def test_unclosed_bold_markup_does_not_emphasize_a_label():
     reply = "evidence " * 80 + "\n\n" + reply_with_label_content_word_counts(20, 20, 10)
 

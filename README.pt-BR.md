@@ -86,6 +86,9 @@ flowchart LR
 | 2   | **Done:**                        | O que de fato mudou ou foi estabelecido.                                |
 | 3   | **Next:**                        | Trabalho restante, bloqueios ou a confirmação de que o trabalho acabou. |
 
+**Doing:** substitui **Done:** enquanto o trabalho ainda está rodando e o agente espera por algo que não é você, como um
+CI ou um subagente. Ver **Done:** significa que nada mais está rodando.
+
 Rótulos em negrito, ordem consistente e orçamentos de palavras independentes deixam o resumo fácil de encontrar.
 
 **Às vezes o parágrafo mais claro é um diff.** Para uma mudança exata em `release.yaml`:

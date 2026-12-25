@@ -24,7 +24,11 @@
           "name": "done",
           "maximum_words": 20,
           "grace_words": 5,
-          "instruction": "what this round established or changed."
+          "instruction": "what this round established or changed, once nothing of this task is still running. Waiting on the reader counts as done.",
+          "alternative": {
+            "name": "doing",
+            "instruction": "replaces Done, in the same place and budget, while the work is still running and something other than the reader will wake you: a background command, CI run, subagent, peer or timer. Name what is running and what its result decides."
+          }
         },
         {
           "name": "next",
