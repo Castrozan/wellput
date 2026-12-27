@@ -152,7 +152,7 @@
     "repair": "Repair only that in the reply you already wrote and keep every fact. Load no skill for it."
   },
   "instruction_paragraphs": [
-    "Lead with the answer. Up to {writing_targets[confirmation_words]} words take no labels. A longer reply puts every table, list and diagram first, with at most {writing_targets[body_words]} words of prose, and ends with these bold labels in order, a blank line between them, each holding only sentences, at most {writing_targets[label_words]} words:",
+    "Lead with the answer. Up to {writing_targets[confirmation_words]} words take no labels. A longer reply puts every table, list and diagram first, with at most {writing_targets[body_words]} words of prose, and ends with these bold labels in order, a blank line between them, each one sentence of at most {writing_targets[label_words]} words:",
     "{label_instructions}",
     "A list holds {lists[maximum_items]} items of {writing_targets[list_item_words]} words, a table {tables[maximum_rows]} rows with a first column `#` counting from 1. Put detail in a visual, which costs no words, or drop it. Use no em or en dash, opening reaction or announced plan. Name a merge or pull request only with its full URL."
   ],
