@@ -3,6 +3,13 @@ from string import Formatter
 
 from reply_restriction_contracts import REPLY_RESTRICTIONS
 
+WRITING_TARGET_NAMES = (
+    "confirmation_words",
+    "body_words",
+    "label_words",
+    "list_item_words",
+)
+
 
 def require_fields(value, fields, location):
     if not isinstance(value, dict) or set(value) != set(fields):
@@ -150,7 +157,11 @@ def validate_instruction_templates(document):
     paragraphs = document["instruction_paragraphs"]
     if not isinstance(paragraphs, list) or not paragraphs:
         raise ValueError("instruction paragraphs must be a nonempty list")
-    values = {**document, "label_instructions": "", "label_budgets": ""}
+    values = {
+        **document,
+        "label_instructions": "",
+        "writing_targets": dict.fromkeys(WRITING_TARGET_NAMES, 0),
+    }
     for paragraph in paragraphs:
         require_nonempty_text(paragraph, "instruction paragraph")
         try:

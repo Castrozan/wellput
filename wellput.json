@@ -18,23 +18,23 @@
           "name": "What is this session about?",
           "maximum_words": 25,
           "grace_words": 5,
-          "instruction": "the whole session's subject and goal, never the current step: what is being built or changed, on what, toward what outcome, for someone who never saw it."
+          "instruction": "the whole session's subject and goal, for someone who never saw it."
         },
         {
           "name": "done",
           "maximum_words": 20,
           "grace_words": 5,
-          "instruction": "what this round established or changed, once nothing of this task is running. Waiting on the reader counts as done.",
+          "instruction": "what this round changed.",
           "alternative": {
             "name": "doing",
-            "instruction": "replaces Done while something other than the reader will wake you: a background command, CI run, subagent, peer or timer. Name it and what its result decides."
+            "instruction": "instead of Done only while a job, agent or timer will wake you, and what its result decides."
           }
         },
         {
           "name": "next",
           "maximum_words": 20,
           "grace_words": 5,
-          "instruction": "the required remaining work on this same task, nothing unrelated."
+          "instruction": "what remains of this task, or the decision you need."
         }
       ]
     }
@@ -149,14 +149,12 @@
   ],
   "feedback": {
     "prefix": "Reply breaks the enforced interactive rules",
-    "repair": "Repair exactly that in the reply you already wrote, against the interactive communication instructions you are already carrying. Keep the answer and remove only filler. Loading a skill is not needed, because every enforced rule is already stated in those instructions."
+    "repair": "Repair only that in the reply you already wrote and keep every fact. Load no skill for it."
   },
   "instruction_paragraphs": [
-    "Lead with the answer or action, as a visual when one states it. A reply of {formats[confirmation][maximum_words]} prose words or fewer is a confirmation and takes no labels, a question included. Every longer reply ends with these labels exactly once, in order:",
+    "Lead with the answer. Up to {writing_targets[confirmation_words]} words take no labels. A longer reply puts every table, list and diagram first, with at most {writing_targets[body_words]} words of prose, and ends with these bold labels in order, a blank line between them, each holding only sentences, at most {writing_targets[label_words]} words:",
     "{label_instructions}",
-    "Bold each label, start its content on the same line and leave a blank line between blocks, with tables above them all. Prose above the labels stays within {formats[labeled_reply][body][maximum_words]} words; label content, excluding headings, within {formats[labeled_reply][combined_labels][maximum_words]} words combined, grace included per label: {label_budgets}.",
-    "A list stays within {lists[maximum_items]} items of {lists[item][maximum_words]} words, nested items counted. A table stays within {tables[maximum_rows]} data rows unless the user asked for a table, and starts with a `#` column numbered from 1. Visuals, fenced code, diffs, text of 3 or more lines relayed verbatim from this turn's tool output and lists of up to {lists[maximum_exempt_items]} items do not count as prose.",
-    "Outside a quotation, write no em dash (—) or en dash (–). Never open with a reaction or apology such as \"you're right\", \"sorry\" or \"sure\", nor by narrating what comes next, such as \"let me\" or \"I'll now\". Link every merge request or pull request a reply names, by its full URL."
+    "A list holds {lists[maximum_items]} items of {writing_targets[list_item_words]} words, a table {tables[maximum_rows]} rows with a first column `#` counting from 1. Put detail in a visual, which costs no words, or drop it. Use no em or en dash, opening reaction or announced plan. Name a merge or pull request only with its full URL."
   ],
   "tables": {
     "maximum_rows": 5,

@@ -1,3 +1,3 @@
-### Response shape
+### Replies
 
 {{reply_format}}

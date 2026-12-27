@@ -20,7 +20,7 @@ def test_session_events_render_the_current_contract(source, invoke, plugin_root)
     output = invoke({"hook_event_name": "SessionStart", "source": source})
     context = output["hookSpecificOutput"]["additionalContext"]
     assert "{{reply_format}}" not in context
-    assert "100 prose words" in context
+    assert "Up to 60 words" in context
 
 
 @pytest.mark.parametrize("source", ["startup", "resume", "compact"])
@@ -32,7 +32,7 @@ def test_every_session_event_carries_the_skill_policy_itself(
     skill = (plugin_root / "skills/wellput/SKILL.md").read_text(encoding="utf-8")
     headings = [line for line in skill.splitlines() if line.startswith("### ")]
     assert headings and all(heading in context for heading in headings)
-    assert "Make every question or decision request complete" in context
+    assert "A decision request holds the choice" in context
     assert "description:" not in context
 
 
@@ -107,7 +107,7 @@ def test_relocation_with_spaces_preserves_policy_and_validation(
     policy = invoke({"hook_event_name": "SessionStart"}, destination)[
         "hookSpecificOutput"
     ]["additionalContext"]
-    assert "### Source fidelity" in policy
+    assert "### Clarity" in policy
     assert (
         invoke(
             {"hook_event_name": "Stop", "reply_text": "PR #17 is ready."}, destination
@@ -155,7 +155,7 @@ def test_selected_configuration_changes_policy_and_enforcement_together(
     policy = invoke({"hook_event_name": "SessionStart"}, destination, environment)[
         "hookSpecificOutput"
     ]["additionalContext"]
-    assert "5 prose words" in policy
+    assert "Up to 3 words" in policy
     assert (
         invoke(
             {"hook_event_name": "Stop", "reply_text": "word " * 6},

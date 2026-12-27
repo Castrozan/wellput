@@ -42,7 +42,7 @@ def verify(root):
     context = invoke(root, {"hook_event_name": "SessionStart"})
     policy = context["hookSpecificOutput"]["additionalContext"]
     assert "{{reply_format}}" not in policy
-    assert "100 prose words" in policy
+    assert "Up to 60 words" in policy
     assert str(root / "skills/wellput/SKILL.md") in policy
     assert (
         invoke(

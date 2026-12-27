@@ -40,11 +40,10 @@ def test_exported_policy_excludes_consumer_execution_and_audience_rules(plugin_r
 
 def test_session_start_supplies_contract_without_selected_skill_bootstrap(plugin_root):
     skill = (plugin_root / "skills/wellput/SKILL.md").read_text()
-    assert "\n### Source fidelity\n" in skill
-    assert "\n### Representation selection\n" in skill
+    assert "\n### Clarity\n" in skill
     assert "### Interactive communication reference" not in skill
     assert "Do not reload" not in skill
-    assert "100 prose words" not in skill
+    assert "60 words" not in skill
     assert "### Revision and semantic check" not in skill
     result = subprocess.run(
         [sys.executable, "-S", plugin_root / "hooks/reply_hook.py"],
@@ -57,20 +56,20 @@ def test_session_start_supplies_contract_without_selected_skill_bootstrap(plugin
     )
     context = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
     for required_rule in (
-        "100 prose words",
-        "within 5 items",
-        "within 5 data rows",
-        "label content, excluding headings",
-        "within 50 words combined",
+        "Up to 60 words",
+        "at most 48 words",
+        "at most 15 words",
+        "5 items of 12 words",
+        "table 5 rows",
         "**Done:**",
-        "em dash (—) or en dash (–)",
-        "\"sorry\"",
-        "\"let me\"",
-        "Link every merge request or pull request",
+        "no em or en dash",
+        "opening reaction",
+        "announced plan",
+        "merge or pull request",
     ):
         assert required_rule in context
-    assert context.index("in order:") < context.index("**What is this session about?:**")
-    assert "in order:\n\nUse the smallest" not in context
+    assert context.index("in order,") < context.index("**What is this session about?:**")
+    assert "15 words:\n\n`**What" in context
     assert "{{reply_format}}" not in context
     assert "core.md" not in context
     assert "Publish local artifacts" not in context
