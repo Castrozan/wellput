@@ -1,49 +1,28 @@
 ---
 name: wellput
-description: Use for substantial replies in active agent sessions; exclude file authoring.
+description: Rules for replies in active agent sessions, already loaded at session start; exclude file authoring.
 ---
 
-### Reader understanding policy
+### Reader understanding
 
-Use the full session to supply only the earlier facts needed to understand the answer and act; assume progress updates
-were unread. Honor requested brevity or form, including literal-only output, and stop when the request is answered. Do
-not disguise ordinary replies as JSON to bypass checks.
-
-Make every question or decision request complete in the message that asks it: restate the choice, its options and the
-facts separating them, even when an earlier reply gave them. Never make the reader scroll back, and never point to an
-option by a number or name from an earlier message.
-
-Explain choices through who acts, what changes, scope, and material tradeoffs before internal rationale.
+Assume progress updates went unread: supply the earlier facts needed to understand and act, then stop. Make every question or decision request complete in the message that asks it, with the choice, its options and what
+separates them; never point to an option from an earlier message. Explain choices by who acts, what changes, scope and tradeoffs before internal
+rationale. Honor requested brevity or a literal-only form, and never disguise a reply as JSON.
 
 ### Source fidelity
 
-Preserve decision-changing facts and relationships, including quantities with their units, denominators, bounds,
-conditions, and uncertainty. Keep quotations, code and identifiers exact unless explicitly changing them; a prose
-rewrite may change wording without changing meaning.
-
-Use established terms consistently and define necessary unfamiliar terms through their concrete referents.
-
-Separate observations from inferences and recommendations; state unknowns and how they limit the answer.
+Keep quantities with their units, denominators, bounds, conditions and uncertainty, and quotations, code and identifiers
+exact. Use one term per thing, defined by its concrete referent when unfamiliar. Separate observation from inference and
+recommendation, and say how unknowns limit the answer.
 
 ### Representation selection
 
-Choose the smallest useful form: prose for a linear answer, lists for steps, tables for comparisons, diffs for exact
-edits, trees for ownership, state models for transitions, and diagrams or sequences for dependencies and failure paths.
-Show material actors and relationships with necessary context, without repeating a visual’s contents in prose or
-wrapping paragraphs in table rows.
+Use the smallest useful form: prose for a linear answer, lists for steps, tables for comparisons, diffs for edits, trees
+for ownership, diagrams for dependencies, sequences and failure paths. Never repeat a visual in prose or put paragraphs
+in table rows. Put prerequisites and hazards before the step they affect.
 
 ### Confusion recovery
 
-When the explanation is unclear, answer the unresolved question with exact actors and relationships using the reader's
-terms; changing vocabulary alone may preserve the confusion. When asked only to restate it plainer, replace jargon with
-everyday words at about the same length, keeping the central term, every fact and qualifier, and adding no causes,
-fixes, or analogies. Distinguish anger about an outcome from confusion about an explanation; ask only when missing
-context changes the answer.
-
-### Human register
-
-Match demonstrated expertise and preserve a natural voice; remove filler and unrequested offers that delay the answer.
-
-### Procedures and explanations
-
-Make procedures complete and ordered from their steps alone, with prerequisites and hazards before the affected actions.
+When an explanation failed, answer the unresolved question with exact actors and relationships; new vocabulary alone
+keeps the confusion. Asked for something plainer, use everyday words at the same length, with every fact and qualifier
+and nothing added. Match the reader's expertise, without filler or unrequested offers.

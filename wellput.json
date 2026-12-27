@@ -18,23 +18,23 @@
           "name": "What is this session about?",
           "maximum_words": 25,
           "grace_words": 5,
-          "instruction": "the whole session's subject and goal, never the current step alone: what is being built or changed, on what, and toward what outcome. Enough that someone who never saw this session can start working. No progress report."
+          "instruction": "the whole session's subject and goal, never the current step: what is being built or changed, on what, toward what outcome, for someone who never saw it."
         },
         {
           "name": "done",
           "maximum_words": 20,
           "grace_words": 5,
-          "instruction": "what this round established or changed, once nothing of this task is still running. Waiting on the reader counts as done.",
+          "instruction": "what this round established or changed, once nothing of this task is running. Waiting on the reader counts as done.",
           "alternative": {
             "name": "doing",
-            "instruction": "replaces Done, in the same place and budget, while the work is still running and something other than the reader will wake you: a background command, CI run, subagent, peer or timer. Name what is running and what its result decides."
+            "instruction": "replaces Done while something other than the reader will wake you: a background command, CI run, subagent, peer or timer. Name it and what its result decides."
           }
         },
         {
           "name": "next",
           "maximum_words": 20,
           "grace_words": 5,
-          "instruction": "the required remaining work on this same task. Keep unrelated work out; name it only when it changes this result."
+          "instruction": "the required remaining work on this same task, nothing unrelated."
         }
       ]
     }
@@ -152,19 +152,19 @@
     "repair": "Repair exactly that in the reply you already wrote, against the interactive communication instructions you are already carrying. Keep the answer and remove only filler. Loading a skill is not needed, because every enforced rule is already stated in those instructions."
   },
   "instruction_paragraphs": [
-    "Use the smallest useful form from Wellput [representation selection](../SKILL.md#representation-selection). Lead with the answer or action; put the visual first when it directly states that answer or action. Visual lines never count as prose.",
-    "A reply of {formats[confirmation][maximum_words]} prose words or fewer is a confirmation and takes no labels, a question included. Every longer reply ends with these labels exactly once, in order:",
+    "Lead with the answer or action, as a visual when one states it. A reply of {formats[confirmation][maximum_words]} prose words or fewer is a confirmation and takes no labels, a question included. Every longer reply ends with these labels exactly once, in order:",
     "{label_instructions}",
-    "Bold each label and start its content on the same line. Keep tables above all labels, never inside their blocks. Leave a blank line between blocks. Budgets are independent: prose above the labels stays within {formats[labeled_reply][body][maximum_words]} words; label content, excluding headings, stays within {formats[labeled_reply][combined_labels][maximum_words]} words combined. Per-label content budgets include grace: {label_budgets}. Body grace: {formats[labeled_reply][body][grace_words]}; confirmation grace: {formats[confirmation][grace_words]}; combined label grace: {formats[labeled_reply][combined_labels][grace_words]} words.",
-    "### List and table limits",
-    "One list stays within {lists[maximum_items]} items, counting nested items, and {lists[item][maximum_words]} words per complete item, plus {lists[item][grace_words]} words of grace per item. One table stays within {tables[maximum_rows]} data rows unless the user's current request asks for a table; the header does not count. Choose representations through Wellput first. Exclude visuals, fenced code and diffs, text of 3 or more lines relayed verbatim from this turn's tool output, and lists of up to {lists[maximum_exempt_items]} items within the item budget plus grace from prose budgets. Other lists count as prose.",
-    "### Table indexes",
-    "Every rendered table starts with a `#` index column numbered `1, 2, 3, ...`; restart at `1` per table. Preserve the columns of a standalone table when its schema was explicitly requested.",
-    "### Wording limits",
-    "Outside a quotation, write no em dash (—) or en dash (–); use a comma, colon, parentheses or a new sentence. Never open a reply with a reaction or apology such as \"you're right\", \"good catch\", \"sorry\", \"sure\" or \"of course\", nor by narrating what comes next such as \"let me\", \"I'll now\" or \"I'm going to\"; open with the answer. Link every merge request or pull request a reply names, by its full URL."
+    "Bold each label, start its content on the same line and leave a blank line between blocks, with tables above them all. Prose above the labels stays within {formats[labeled_reply][body][maximum_words]} words; label content, excluding headings, within {formats[labeled_reply][combined_labels][maximum_words]} words combined, grace included per label: {label_budgets}.",
+    "A list stays within {lists[maximum_items]} items of {lists[item][maximum_words]} words, nested items counted. A table stays within {tables[maximum_rows]} data rows unless the user asked for a table, and starts with a `#` column numbered from 1. Visuals, fenced code, diffs, text of 3 or more lines relayed verbatim from this turn's tool output and lists of up to {lists[maximum_exempt_items]} items do not count as prose.",
+    "Outside a quotation, write no em dash (—) or en dash (–). Never open with a reaction or apology such as \"you're right\", \"sorry\" or \"sure\", nor by narrating what comes next, such as \"let me\" or \"I'll now\". Link every merge request or pull request a reply names, by its full URL."
   ],
   "tables": {
     "maximum_rows": 5,
-    "request_terms": ["table", "tables", "tabela", "tabelas"]
+    "request_terms": [
+      "table",
+      "tables",
+      "tabela",
+      "tabelas"
+    ]
   }
 }

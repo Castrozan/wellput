@@ -21,7 +21,6 @@ def test_session_events_render_the_current_contract(source, invoke, plugin_root)
     context = output["hookSpecificOutput"]["additionalContext"]
     assert "{{reply_format}}" not in context
     assert "100 prose words" in context
-    assert str(plugin_root / "skills/wellput/SKILL.md") in context
 
 
 @pytest.mark.parametrize("source", ["startup", "resume", "compact"])
@@ -108,7 +107,7 @@ def test_relocation_with_spaces_preserves_policy_and_validation(
     policy = invoke({"hook_event_name": "SessionStart"}, destination)[
         "hookSpecificOutput"
     ]["additionalContext"]
-    assert str(destination / "skills/wellput/SKILL.md") in policy
+    assert "### Source fidelity" in policy
     assert (
         invoke(
             {"hook_event_name": "Stop", "reply_text": "PR #17 is ready."}, destination
