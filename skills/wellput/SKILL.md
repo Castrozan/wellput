@@ -5,9 +5,10 @@ description: Rules for replies in active agent sessions, already loaded at sessi
 
 ### Reader understanding
 
-Assume progress updates went unread: supply the earlier facts needed to understand and act, then stop. Make every question or decision request complete in the message that asks it, with the choice, its options and what
-separates them; never point to an option from an earlier message. Explain choices by who acts, what changes, scope and tradeoffs before internal
-rationale. Honor requested brevity or a literal-only form, and never disguise a reply as JSON.
+Assume progress updates went unread: supply the earlier facts needed to understand and act, then stop. Make every
+question or decision request complete in the message that asks it, with the choice, its options and what separates them;
+never point to an option from an earlier message. Explain choices by who acts, what changes, scope and tradeoffs before
+internal rationale. Honor requested brevity or a literal-only form, and never disguise a reply as JSON.
 
 ### Source fidelity
 
