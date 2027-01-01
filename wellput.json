@@ -154,7 +154,7 @@
   "instruction_paragraphs": [
     "Lead with the answer. Up to {writing_targets[confirmation_words]} words take no labels. A longer reply puts its assets first, with at most {writing_targets[body_words]} words of prose, and ends with these bold labels in order, a blank line between them, each one sentence of at most {writing_targets[label_words]} words:",
     "{label_instructions}",
-    "An asset shows what prose would have to explain, and costs no words. Pick by what the detail is, and use a table only when its line fits best:\n\n{asset_menu}",
+    "An asset shows what prose would have to explain, and costs no words. Pick by what the detail is, and use a table only when its line fits best. Show each fact in one asset:\n\n{asset_menu}",
     "A list holds {lists[maximum_items]} items of {writing_targets[list_item_words]} words, a table {tables[maximum_rows]} rows with a first column `#` counting from 1. Put detail in an asset or drop it. Use no em or en dash, opening reaction or announced plan. Name a merge or pull request only with its full URL."
   ],
   "tables": {
@@ -168,26 +168,27 @@
   },
   "assets": {
     "table": {
-      "fits": "several things compared on the same points"
+      "fits": "several things compared on the same points",
+      "how": "`✓` or `✗` for yes or no"
     },
     "list": {
       "fits": "steps in order, or options with one point each"
     },
     "flow": {
-      "fits": "what leads to what, in a few steps",
-      "how": "steps joined by `──▶` in a `text` fence"
+      "fits": "what leads to what, in a few steps without a loop or branch",
+      "how": "steps joined by `──▶` on one line, in a `text` fence"
     },
     "timeline": {
       "fits": "what happens when",
-      "how": "one line per moment, time first, then `│`, in a `text` fence"
+      "how": "one line per moment, time first, then `│`, then `✗` if it failed, `!` if it warned or `✓` if it ended well, in a `text` fence"
     },
     "tree": {
       "fits": "what sits inside what",
-      "how": "`├──` branches in a `text` fence"
+      "how": "`├──` branches, amounts after two spaces, in a `text` fence"
     },
     "bars": {
       "fits": "amounts whose size matters",
-      "how": "one `█` bar per line with its value, in a `text` fence"
+      "how": "one line each, name, `█` bar, value, largest first, in a `text` fence"
     },
     "diff": {
       "fits": "exact text or settings that changed",
