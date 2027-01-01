@@ -8,6 +8,7 @@ from reply_configuration_validation import (
     require_nonempty_text,
     require_nonnegative_integer,
     require_text_mapping,
+    validate_assets,
     validate_instruction_templates,
     validate_reply_labels,
     validate_restriction,
@@ -60,6 +61,7 @@ class ReplyFormatConfiguration:
                 "restrictions",
                 "feedback",
                 "instruction_paragraphs",
+                "assets",
             ),
             "reply formats",
         )
@@ -105,6 +107,7 @@ class ReplyFormatConfiguration:
         require_fields(self.feedback, ("prefix", "repair"), "feedback")
         for field, value in self.feedback.items():
             require_nonempty_text(value, f"feedback.{field}")
+        validate_assets(document["assets"])
         validate_instruction_templates(document)
 
     @staticmethod

@@ -1,0 +1,1 @@
+{"does":"Agents get a menu of assets for the space above the labels, each with what it fits, so a table stops being the default. The user's own assets join it from their config file by name. It only suggests: no reply is rejected for the asset it chose.","paths":["wellput.json","hooks/rules/wellput_configuration.py","hooks/reply_format_instructions.py"]}

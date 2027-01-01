@@ -117,7 +117,25 @@ Use tables, diagrams, and code when they save the reader work. Visuals and fence
 | 2   | Otherwise, `XDG_CONFIG_HOME` is set | `$XDG_CONFIG_HOME/wellput/config.json`              |
 | 3   | Otherwise                           | `~/.config/wellput/config.json`                     |
 
-Copy `wellput.json` to the applicable path, then change budgets, labels, checks, or repair feedback.
+Write only the top-level keys you want to change; the rest keep the defaults in [`wellput.json`](wellput.json). It holds the budgets, labels, checks and repair feedback.
+
+### Assets
+
+Assets are the visuals above the labels. At session start, agents get one line for each, saying what it fits: a table, list, flow, timeline, tree, bars or diff. It's a suggestion, and no reply is rejected for its choice.
+
+Yours join that menu by name. `how` is optional, and `null` removes one:
+
+```json
+{
+  "assets": {
+    "screenshot": {
+      "fits": "how a screen looks",
+      "how": "run `shoot` and paste its link"
+    },
+    "bars": null
+  }
+}
+```
 
 ## License
 

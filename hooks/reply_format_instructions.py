@@ -23,6 +23,13 @@ def writing_targets(configuration: dict) -> dict:
     }
 
 
+def asset_menu(assets: dict) -> str:
+    return "\n".join(
+        f"- {name}: {asset['fits']}" + (f"; {asset['how']}" if "how" in asset else "")
+        for name, asset in assets.items()
+    )
+
+
 def expand_reply_format_instructions(
     text: str, configuration: dict | None = None
 ) -> str:
@@ -37,6 +44,7 @@ def expand_reply_format_instructions(
     values = {
         **configuration,
         "writing_targets": writing_targets(configuration),
+        "asset_menu": asset_menu(configuration["assets"]),
         "label_instructions": "\n\n".join(
             f"`{emphasis}{written_label['name'][0].upper() + written_label['name'][1:]}:{emphasis}` {written_label['instruction']}"
             for label in labels

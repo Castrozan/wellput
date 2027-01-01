@@ -166,7 +166,7 @@ def test_selected_configuration_changes_policy_and_enforcement_together(
     )
 
 
-@pytest.mark.parametrize("content", [None, "not json", "{}"])
+@pytest.mark.parametrize("content", [None, "not json", '{"formats": {}}'])
 def test_explicit_invalid_config_never_falls_back(tmp_path, invoke, content):
     path = tmp_path / "explicit.json"
     if content is not None:

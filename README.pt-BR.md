@@ -117,7 +117,25 @@ Use tabelas, diagramas e código quando eles pouparem trabalho de quem lê. Visu
 | 2   | Senão, se `XDG_CONFIG_HOME` está definido | `$XDG_CONFIG_HOME/wellput/config.json`            |
 | 3   | Senão                                     | `~/.config/wellput/config.json`                   |
 
-Copie `wellput.json` para o caminho aplicável e depois altere orçamentos, rótulos, verificações ou o feedback de correção.
+Escreva só as chaves de primeiro nível que quer mudar; as outras mantêm os padrões de [`wellput.json`](wellput.json). Ele guarda orçamentos, rótulos, verificações e o feedback de correção.
+
+### Recursos visuais
+
+Os recursos visuais (`assets`) ficam acima dos rótulos. No início da sessão, os agentes recebem uma linha sobre cada um, dizendo para que serve: tabela, lista, fluxo, linha do tempo, árvore, barras ou diff. É uma sugestão, e nenhuma resposta é rejeitada pela escolha.
+
+Os seus entram nesse menu pelo nome. `how` é opcional, e `null` remove um:
+
+```json
+{
+  "assets": {
+    "screenshot": {
+      "fits": "how a screen looks",
+      "how": "run `shoot` and paste its link"
+    },
+    "bars": null
+  }
+}
+```
 
 ## Licença
 

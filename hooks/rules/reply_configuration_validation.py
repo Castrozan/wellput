@@ -153,6 +153,19 @@ def _validate_restriction_specific_fields(name, restriction, patterns) -> None:
             raise ValueError("sentence dash keys must be single characters")
 
 
+def validate_assets(assets):
+    if not isinstance(assets, dict):
+        raise ValueError("assets must be an object of assets by name")
+    for name, asset in assets.items():
+        require_nonempty_text(name, "asset name")
+        optional_fields = (
+            {"how"} if isinstance(asset, dict) and "how" in asset else set()
+        )
+        require_fields(asset, {"fits"} | optional_fields, f"assets.{name}")
+        for field, value in asset.items():
+            require_nonempty_text(value, f"assets.{name}.{field}")
+
+
 def validate_instruction_templates(document):
     paragraphs = document["instruction_paragraphs"]
     if not isinstance(paragraphs, list) or not paragraphs:
@@ -160,6 +173,7 @@ def validate_instruction_templates(document):
     values = {
         **document,
         "label_instructions": "",
+        "asset_menu": "",
         "writing_targets": dict.fromkeys(WRITING_TARGET_NAMES, 0),
     }
     for paragraph in paragraphs:

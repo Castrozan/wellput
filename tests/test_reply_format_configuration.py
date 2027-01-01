@@ -1,5 +1,8 @@
 import copy
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 
@@ -167,4 +170,38 @@ def test_invalid_table_limits_are_rejected(configuration_document, value):
     configuration_document["tables"]["maximum_rows"] = value
 
     with pytest.raises(ValueError, match="nonnegative integer"):
+        ReplyFormatConfiguration(configuration_document)
+
+
+def session_text_with(tmp_path, user_configuration):
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(user_configuration))
+    return subprocess.run(
+        [sys.executable, "-S", REPLY_RULE_MODULE_DIRECTORY.parent / "reply_hook.py"],
+        input=json.dumps({"hook_event_name": "SessionStart"}),
+        capture_output=True,
+        text=True,
+        timeout=5,
+        env=dict(os.environ, WELLPUT_CONFIG=str(path)),
+    )
+
+
+def test_user_assets_join_the_bundled_menu_and_null_removes_one(tmp_path):
+    result = session_text_with(
+        tmp_path,
+        {"assets": {"map": {"fits": "places", "how": "run map"}, "bars": None}},
+    )
+    text = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
+
+    assert "- map: places; run map" in text
+    assert "- table: several things" in text
+    assert "- bars:" not in text
+    assert "Up to 60 words" in text
+
+
+@pytest.mark.parametrize("asset", [{}, {"fits": ""}, {"fits": "x", "hwo": "y"}, "x"])
+def test_invalid_assets_are_rejected(configuration_document, asset):
+    configuration_document["assets"]["custom"] = asset
+
+    with pytest.raises(ValueError, match="assets.custom"):
         ReplyFormatConfiguration(configuration_document)
